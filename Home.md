@@ -4,7 +4,8 @@ Welcome to the Nanorep-SearchSDK wiki!
 
 GRADLE
 
-`buildscript {
+`
+buildscript {
     repositories {
         google()
         jcenter()
@@ -37,7 +38,8 @@ allprojects {
 
 task clean(type: Delete) {
     delete rootProject.buildDir
-}`
+}
+`
 
 
 
