@@ -4,8 +4,7 @@ Welcome to the Nanorep-SearchSDK wiki!
 
 GRADLE
 
-`
-buildscript {
+`buildscript {
     repositories {
         google()
         jcenter()
@@ -38,11 +37,12 @@ allprojects {
 
 task clean(type: Delete) {
     delete rootProject.buildDir
-}
-`
+}`
+
+
+
 Then in the app gradle:
-`
-apply plugin: 'com.android.application'
+`apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion 26
@@ -66,5 +66,4 @@ dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     compile 'com.nanorep.search:ui:1.7.4'
     compile 'com.android.support:design:26.1.0'
-}
-`
+}`
