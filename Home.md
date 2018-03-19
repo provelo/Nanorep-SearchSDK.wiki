@@ -4,6 +4,7 @@ Welcome to the Nanorep-SearchSDK wiki!
 
 GRADLE
 
+`
 buildscript {
     repositories {
         google()
@@ -34,13 +35,13 @@ allprojects {
 }
 
 
-`
+
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
 `
 
-
+`
 apply plugin: 'com.android.application'
 
 android {
@@ -66,4 +67,4 @@ dependencies {
     compile 'com.nanorep.search:ui:1.7.4'
     compile 'com.android.support:design:26.1.0'
 }
-``
+`
