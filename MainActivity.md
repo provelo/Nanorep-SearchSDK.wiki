@@ -1,7 +1,46 @@
 
 Initializing the Nanorep instance
 ```
-/**
+package pablorovelo.com.search_example;
+
+import android.content.Context;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+
+import com.nanorep.nanoclient.AccountParams;
+import com.nanorep.nanoclient.Interfaces.NRExtraDataListener;
+import com.nanorep.nanoclient.Nanorep;
+
+import java.util.ArrayList;
+
+import nanorep.nanowidget.Components.AbstractViews.NRCustomLikeView;
+import nanorep.nanowidget.Fragments.NRMainFragment;
+import nanorep.nanowidget.SearchInjector;
+import nanorep.nanowidget.SearchViewsProvider;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        initNanorep();
+    }
+
+    SearchViewsProvider myViewsProvider = new SearchViewsProvider(){
+        @Override
+        public int getCustomLikeviewLayout() {
+            return R.layout.custom_like_view;
+        }
+
+        @Override
+        public NRCustomLikeView getLikeView(Context context) {
+            return new myCustomLikeView(context, this);
+        }
+    };
+
+
+    /**
      * Initializing Nanorep
      */
     private void initNanorep() {
@@ -68,4 +107,18 @@ Initializing the Nanorep instance
             }
         });
     }
+
+    public void openMainFragment() {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.content_main, NRMainFragment.newInstance(new SearchInjector() {
+                    @Override
+                    public SearchViewsProvider getUiProvider() {
+                        return myViewsProvider;  //PS WORK
+                    }
+                }))
+                .commitAllowingStateLoss();
+    }
+
+}
 ```
