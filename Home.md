@@ -4,7 +4,6 @@ Welcome to the Nanorep-SearchSDK wiki!
 
 GRADLE
 
-``
 buildscript {
     repositories {
         google()
@@ -33,13 +32,15 @@ allprojects {
         }
     }
 }
+
+
+`
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
-``
+`
 
 
-``
 apply plugin: 'com.android.application'
 
 android {
