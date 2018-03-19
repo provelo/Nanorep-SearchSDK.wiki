@@ -40,7 +40,7 @@ task clean(type: Delete) {
     delete rootProject.buildDir
 }
 `
-
+Then in the app gradle:
 `
 apply plugin: 'com.android.application'
 
